@@ -1,0 +1,50 @@
+# LevelUpPlugin 1.1.0 — Paper 26.4.1
+
+This source project targets the Paper 26.4.1 API and Java 25. Paper's current developer instructions specify Java 25 and the Paper API dependency range `[26.4.1.build,)`.
+
+## Important server safety note
+
+Paper 26.4.1 is an ALPHA channel build. Keep a complete backup of your live world, player data, server configuration, and plugins before changing server software or installing experimental plugins. This project has been updated for the API target but has **not** been compiled or runtime-tested in this environment.
+
+## Requirements
+
+- Paper 26.4.1
+- Java 25
+- Vault
+- A Vault-compatible economy provider, such as EssentialsX Economy
+- WorldGuard and WorldEdit for region restrictions
+
+## Build with GitHub Actions
+
+Upload the contents of this folder to the root of your GitHub repository. The repository root must contain `.github/`, `src/`, and `pom.xml`.
+
+Open Actions → Build LevelUpPlugin → Run workflow. After a successful run, download the `LevelUpPlugin-JAR-Paper-26.4.1` artifact. The build workflow also checks that `plugin.yml` is present inside the resulting JAR.
+
+## Features
+
+- `/levelup` purchases the next level.
+- Starting price defaults to 500; each next purchase multiplies the prior price by 1.5.
+- Vault withdraws money from the economy provider (e.g. EssentialsX Economy).
+- Level prefix in chat, tab list, and player nametag via scoreboard team prefix.
+- WorldGuard region minimum-level checks configured by region ID.
+- `/levelup set <player> <level>` and `/levelup reload` for admins.
+- Levels persist in `plugins/LevelUpPlugin/levels.yml`.
+
+## Example configuration
+
+```yaml
+starting-level: 0
+max-level: 0
+base-cost: 500.0
+cost-multiplier: 1.5
+cost-decimal-places: 2
+
+name-prefix: '&7[%level%] '
+chat-format: '&7[%level%] &f%player%&7: %message%'
+
+region-min-levels:
+  level10_room: 10
+  level20_room: 20
+```
+
+Vault is only the economy bridge; it does not store balances. EssentialsX Economy (or another Vault-compatible provider) stores the money.
