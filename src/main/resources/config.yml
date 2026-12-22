@@ -1,0 +1,39 @@
+# Economy is provided through Vault (for example, EssentialsX Economy).
+starting-level: 0
+max-level: 0 # 0 = unlimited
+base-cost: 500.0
+cost-multiplier: 1.5
+cost-decimal-places: 2
+
+# Level tag colors. The highest numeric threshold <= the player's level is used.
+# Example: level 25 uses the 20 style until the player reaches level 30.
+# Use & color codes. You can add or remove thresholds as you like.
+level-prefixes:
+  default: '&7[%level%]'
+  10: '&a[%level%]'
+  20: '&b[%level%]'
+  30: '&d[%level%]'
+  50: '&6[%level%]'
+  100: '&c&l[%level%]'
+
+# Used in chat. Supports %level%, %tag%, %player%, and %message%.
+chat-format: '%tag% &f%player%&7: %message%'
+
+messages:
+  prefix: '&8[&bLevels&8] '
+  level-up: '&aYou reached level &e%level%&a!'
+  not-enough-money: '&cYou need %cost% but only have %balance%.'
+  next-cost: '&7Your next level costs &e%cost%&7.'
+  max-level: '&cYou have reached the maximum level.'
+  no-permission: '&cYou do not have permission.'
+  region-denied: '&cYou need level &e%required% &cto enter this area. Your level: &e%level%&c.'
+  player-only: '&cOnly players can use this command.'
+  invalid-usage: '&cUsage: /levelup [set <player> <level>|reload]'
+  level-set: '&aSet %player%''s level to %level%.'
+  reloaded: '&aConfiguration reloaded.'
+
+# WorldGuard region ID -> minimum level needed to enter.
+region-min-levels:
+  level10_room: 10
+  level20_room: 20
+  level30_room: 30
