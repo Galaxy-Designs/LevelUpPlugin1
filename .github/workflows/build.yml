@@ -25,10 +25,10 @@ jobs:
 
       - name: Check plugin.yml
         run: |
-          jar tf target/LevelUpPlugin-1.1.0.jar | grep '^plugin.yml$'
+          jar tf target/LevelUpPlugin-1.2.0.jar | grep '^plugin.yml$'
 
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
         with:
-          name: LevelUpPlugin-JAR
-          path: target/LevelUpPlugin-1.1.0.jar
+          name: LevelUpPlugin-JAR-v1.2.0
+          path: target/LevelUpPlugin-1.2.0.jar
