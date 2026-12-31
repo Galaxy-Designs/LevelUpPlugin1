@@ -1,15 +1,18 @@
 name: Build LevelUpPlugin
 
 on:
-  push:
   workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Get source code
+      - name: Check out source
         uses: actions/checkout@v4
 
       - name: Set up Java 25
@@ -22,12 +25,13 @@ jobs:
       - name: Build plugin
         run: mvn --batch-mode clean package
 
-      - name: Check plugin.yml
+      - name: Verify plugin metadata exists in JAR
         run: |
           jar tf target/LevelUpPlugin-1.3.2.jar | grep -E '^plugin.yml$'
 
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
         with:
-          name: LevelUpPlugin-JAR-v1.3.2
+          name: LevelUpPlugin-JAR-Paper-26.4.1-v1.3.2
           path: target/LevelUpPlugin-1.3.2.jar
+          if-no-files-found: error
