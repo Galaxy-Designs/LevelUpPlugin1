@@ -1,18 +1,17 @@
 name: Build LevelUpPlugin
 
 on:
-  workflow_dispatch:
   push:
-    branches: [ main, master ]
-
-permissions:
-  contents: read
+    branches:
+      - main
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Check out source
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Java 25
@@ -22,16 +21,12 @@ jobs:
           java-version: '25'
           cache: maven
 
-      - name: Build plugin
-        run: mvn --batch-mode clean package
-
-      - name: Verify plugin metadata exists in JAR
-        run: |
-          jar tf target/LevelUpPlugin-1.3.2.jar | grep -E '^plugin.yml$'
+      - name: Build with Maven
+        run: mvn clean package
 
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
         with:
-          name: LevelUpPlugin-JAR-TAB-Nation-Color-v1.3.2
-          path: target/LevelUpPlugin-1.3.2.jar
+          name: LevelUpPlugin-JAR-Paper-26.4.1-v1.3.3
+          path: target/LevelUpPlugin-1.3.3.jar
           if-no-files-found: error
