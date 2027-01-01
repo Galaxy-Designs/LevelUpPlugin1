@@ -7,6 +7,9 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,12 +25,26 @@ jobs:
           java-version: '25'
           cache: maven
 
-      - name: Build with Maven
-        run: mvn clean package
+      - name: Verify project
+        run: |
+          java -version
+          mvn -version
 
-      - name: Upload plugin JAR
+      - name: Build plugin
+        run: mvn --batch-mode --no-transfer-progress clean verify
+
+      - name: Prepare release package
+        run: |
+          mkdir -p release
+          cp target/LevelUpPlugin-1.3.4.jar release/
+          cd release
+          sha256sum LevelUpPlugin-1.3.4.jar > SHA256SUMS.txt
+          zip LevelUpPlugin-1.3.4-Release.zip LevelUpPlugin-1.3.4.jar SHA256SUMS.txt
+
+      - name: Upload release package
         uses: actions/upload-artifact@v4
         with:
-          name: LevelUpPlugin-JAR-Paper-26.4.1-v1.3.4
-          path: target/LevelUpPlugin-1.3.4.jar
+          name: LevelUpPlugin-1.3.4-Release
+          path: release/LevelUpPlugin-1.3.4-Release.zip
           if-no-files-found: error
+          retention-days: 30
